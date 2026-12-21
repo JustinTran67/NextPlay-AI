@@ -35,7 +35,9 @@ def download_latest_dataset():
     api = KaggleApi()
     api.authenticate()
     dataset = "eoinamoore/historical-nba-data-and-player-box-scores"
-    api.dataset_download_files(dataset, path="data/", unzip=True)
+    # Only PlayerStatistics.csv is used; fetching it alone avoids failures when Kaggle
+    # hasn't built the full-dataset zip for the newest version (404 "No gcs url found")
+    api.dataset_download_file(dataset, "PlayerStatistics.csv", path="data/", force=True)
     print("Downloaded latest Kaggle dataset")
 
 def parse_float(value):
